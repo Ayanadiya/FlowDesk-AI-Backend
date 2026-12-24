@@ -71,7 +71,9 @@ export const getProjectById = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
 
     const project = await prisma.project.findUnique({
       where: { id },
@@ -106,7 +108,9 @@ export const updateProject = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
     const { name, description, status } = req.body;
 
     if (
@@ -147,7 +151,9 @@ export const deleteProject = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
 
     await prisma.project.delete({
       where: { id },

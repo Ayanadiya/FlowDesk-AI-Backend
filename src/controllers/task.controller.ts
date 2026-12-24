@@ -83,7 +83,9 @@ export const getTasksByProject = async (
   res: Response
 ) => {
   try {
-    const { projectId } = req.params;
+    const projectId = Array.isArray(req.params.projectId)
+  ? req.params.projectId[0]
+  : req.params.projectId;
 
     const tasks = await prisma.task.findMany({
       where: { projectId },
@@ -111,7 +113,9 @@ export const updateTask = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
 
     const {
       title,
@@ -191,7 +195,9 @@ export const deleteTask = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+   const id = Array.isArray(req.params.id)
+  ? req.params.id[0]
+  : req.params.id;
 
     await prisma.task.delete({
       where: { id },
